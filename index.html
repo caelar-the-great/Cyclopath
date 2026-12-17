@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no" />
+  <title>Cyclopath</title>
+  <meta name="theme-color" content="#0d0d10" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f4f4f6" media="(prefers-color-scheme: light)" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Cyclopath" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <h1 class="brand">CYCLOPATH</h1>
+      <div class="topbar-actions">
+        <button id="exportBtn" class="icon-btn" title="Export Backup">↓</button>
+        <button id="importBtn" class="icon-btn" title="Import Backup">↑</button>
+        <input id="importInput" type="file" accept=".json" hidden />
+        <button id="addBtn" class="primary-btn">+ Add</button>
+      </div>
+    </header>
+
+    <nav class="filters" aria-label="Vehicle categories">
+      <button class="filter-chip active" data-filter="all">All</button>
+      <button class="filter-chip" data-filter="bike">Bikes</button>
+      <button class="filter-chip" data-filter="scooter">Scooters</button>
+      <button class="filter-chip" data-filter="skateboard">Skateboards</button>
+    </nav>
+
+    <main id="stage" class="stage">
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-title">Garage is empty</div>
+        <p>Tap <strong>+ Add</strong> to drop in your first ride sticker.</p>
+      </div>
+
+      <div id="carousel" class="carousel" tabindex="0"></div>
+
+      <div id="dots" class="dots"></div>
+
+      <section id="specCard" class="spec-card hidden">
+        <div class="spec-header">
+          <div>
+            <span id="specType" class="badge"></span>
+            <h2 id="specName"></h2>
+            <p id="specSubtitle" class="subtitle"></p>
+          </div>
+          <button id="editBtn" class="secondary-btn">Edit</button>
+        </div>
+        <div id="specGrid" class="spec-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Add / Edit Modal -->
+  <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h3 id="modalTitle">Add Vehicle</h3>
+        <button id="closeModalBtn" class="icon-btn" aria-label="Close">✕</button>
+      </div>
+
+      <form id="vehicleForm">
+        <input type="hidden" id="vehicleId" />
+
+        <div class="sticker-upload">
+          <label for="imageInput" class="sticker-dropzone">
+            <img id="imagePreview" class="hidden" alt="Sticker preview" />
+            <span id="uploadPlaceholder">Tap to add iOS sticker PNG</span>
+          </label>
+          <input id="imageInput" type="file" accept="image/*" hidden />
+        </div>
+
+        <div class="form-row">
+          <label>Name *
+            <input id="nameInput" type="text" required placeholder="e.g. Miyata GT" />
+          </label>
+          <label>Type *
+            <select id="typeInput" required>
+              <option value="bike">Bike</option>
+              <option value="scooter">Scooter</option>
+              <option value="skateboard">Skateboard</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label>Subtype
+            <input id="subtypeInput" type="text" placeholder="e.g. Commuter, Road, MTB" />
+          </label>
+          <label>Year
+            <input id="yearInput" type="text" placeholder="e.g. 2024" />
+          </label>
+        </div>
+
+        <label>Model Number
+          <input id="modelInput" type="text" placeholder="e.g. GT-1994-X" />
+        </label>
+
+        <div class="custom-fields-section">
+          <div class="section-head">
+            <span>Custom Fields</span>
+            <button type="button" id="addFieldBtn" class="text-btn">+ Add field</button>
+          </div>
+          <div id="customFieldsList"></div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" id="deleteBtn" class="danger-btn hidden">Delete</button>
+          <button type="submit" class="primary-btn save-btn">Save Vehicle</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
