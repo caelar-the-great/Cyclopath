@@ -1,4 +1,4 @@
-const CACHE = 'cyclopath-v1';
+const CACHE = 'cyclopath-v2';
 const ASSETS = ['./', './index.html', './styles.css', './app.js', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (e) => {
